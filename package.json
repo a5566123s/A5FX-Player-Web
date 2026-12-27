@@ -4,7 +4,12 @@
   "description": "A web component for video playback, zooming in on burned-in subtitles and stepping through frames.",
   "author": "A5FX Player contributors",
   "license": "SEE LICENSE IN LICENSE",
-  "private": true,
+  "homepage": "https://www.wrp.name/a5fx-player/",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public",
+    "tag": "alpha"
+  },
   "type": "module",
   "files": ["dist/a5fx-player.js", "dist/a5fx-player.mjs", "dist/index.d.ts", "dist/subtitle-view.d.ts"],
   "exports": {

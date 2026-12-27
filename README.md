@@ -8,6 +8,24 @@
 
 ## 快速接入
 
+### npm 安装
+
+安装 alpha 渠道版本。
+
+```sh
+npm install a5fx-player@alpha
+```
+
+在客户端 JavaScript 入口导入组件，SSR 项目仅在浏览器端执行此导入。
+
+```js
+import 'a5fx-player';
+```
+
+在页面中添加 `<a5fx-player src="./movie.mp4"></a5fx-player>`，并替换视频路径。
+
+### 直接引入
+
 如果已有单文件脚本，可以直接使用下面的 HTML。从源码构建需要 Node.js 22.12 或更高版本，在仓库根目录运行以下命令。
 
 ```sh
@@ -107,7 +125,7 @@ npm run check:package
 - `src/` 为播放器组件，`demo/` 为本地播放器外壳，`public/` 为离线演示资源。
 - `dist/` 包含浏览器脚本、ES 模块和类型声明。`standalone/` 可整体复制或作为静态网页部署。
 - `npm test` 先构建，再用 Playwright 运行 Chromium 和 WebKit 测试，使用本地 5196 端口。如 Chromium 缺少 H.264 解码器，可使用已安装的 Chrome 运行 `CHROME_CHANNEL=chrome npm test`。
-- `npm run check:package` 检查打包清单及两个脚本入口的许可声明。项目保留 `private: true`，可用 `npm pack` 在本地生成安装包。
+- `npm run check:package` 检查打包清单及两个脚本入口的许可声明。可用 `npm pack` 在本地生成安装包。
 - 可选的 `npm run sample` 会重新生成样片和封面，需 FFmpeg、libx264 以及中日文字体。样片生成脚本优先使用 Hiragino Mincho ProN 和宋体。正常构建直接使用随附的媒体。
 
 ### 验收范围
