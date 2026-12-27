@@ -8,12 +8,14 @@
 
 ## 快速接入
 
+下载[独立版 ZIP](https://github.com/a5566123s/A5FX-Player-Web/releases/download/v1.0.0-alpha.1/A5FX-Player-Web-1.0.0-alpha.1-standalone.zip)，解压后打开 `standalone/index.html` 即可离线使用。
+
 ### npm 安装
 
-安装 alpha 渠道版本。
+用 npm 从 GitHub Release 安装这个版本。
 
 ```sh
-npm install a5fx-player@alpha
+npm install https://github.com/a5566123s/A5FX-Player-Web/releases/download/v1.0.0-alpha.1/a5fx-player-1.0.0-alpha.1.tgz
 ```
 
 在客户端 JavaScript 入口导入组件，SSR 项目仅在浏览器端执行此导入。

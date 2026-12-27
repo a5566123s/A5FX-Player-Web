@@ -5,6 +5,13 @@
   "author": "A5FX Player contributors",
   "license": "SEE LICENSE IN LICENSE",
   "homepage": "https://www.wrp.name/a5fx-player/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/a5566123s/A5FX-Player-Web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/a5566123s/A5FX-Player-Web/issues"
+  },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
     "access": "public",
