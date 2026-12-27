@@ -1,6 +1,6 @@
 # A5FX Player Web
 
-**1.0.0-alpha.1** · [在线演示](https://www.wrp.name/a5fx-player/) · [MITNC-1.0 源码可用许可](LICENSE)
+**1.0.0-alpha.1** · [npm 包](https://www.npmjs.com/package/a5fx-player) · [在线演示](https://www.wrp.name/a5fx-player/) · [MITNC-1.0 源码可用许可](LICENSE)
 
 一个可直接嵌入网页的视频播放器，适合逐帧欣赏 OP / ED 里的特效字幕。每个实例只用一个 `<video>`。你可以看完整画面，也可以放大顶部、底部、左侧或右侧字幕，或同时对照上下两行、左右两列。
 
@@ -12,11 +12,13 @@
 
 ### npm 安装
 
-用 npm 从 GitHub Release 安装这个版本。
+当前预览版为 `1.0.0-alpha.1`。
 
 ```sh
-npm install https://github.com/a5566123s/A5FX-Player-Web/releases/download/v1.0.0-alpha.1/a5fx-player-1.0.0-alpha.1.tgz
+npm install a5fx-player
 ```
+
+如需在 `package.json` 中锁定此版本，运行 `npm install --save-exact a5fx-player@1.0.0-alpha.1`。也可从 [GitHub Release 下载安装包](https://github.com/a5566123s/A5FX-Player-Web/releases/download/v1.0.0-alpha.1/a5fx-player-1.0.0-alpha.1.tgz)。
 
 在客户端 JavaScript 入口导入组件，SSR 项目仅在浏览器端执行此导入。
 
