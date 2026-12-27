@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>A5FX Player Web</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="stylesheet" href="./demo.css">
+  <script defer src="./a5fx-player.js"></script>
+  <script defer src="./demo.js"></script>
+</head>
+<body>
+  <header>
+    <img id="logo" src="./logo-dark.png" alt="A5FX Player">
+    <span class="edition">Web</span>
+    <div class="actions">
+      <button id="theme" aria-label="切换浅色主题" title="切换主题">
+        <svg viewBox="0 0 24 24"><path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+      </button>
+      <button id="embed" aria-label="嵌入代码" title="嵌入代码">
+        <svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/></svg><span>嵌入代码</span>
+      </button>
+      <button class="primary" id="open">
+        <svg viewBox="0 0 24 24"><path d="M2 18V5a1 1 0 0 1 1-1h6l3 3h8v3M2 19l3-9h17l-3 10H2Z"/></svg>打开视频
+      </button>
+      <input type="file" id="file" accept="video/*,.mkv,.mov,.m4v,.webm" hidden>
+    </div>
+  </header>
+  <main>
+    <a5fx-player src="./sample.mp4" poster="./poster.jpg" theme="dark" loop></a5fx-player>
+    <div class="info">
+      <div class="meta"><h1 id="title">花渡り</h1><span id="badge">示例</span>
+        <p id="details">720p　·　24 fps　·　00:16　·　无声</p>
+      </div>
+      <div id="chapters">
+        <button data-mode="full"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>完整画面</button>
+        <button data-mode="dual"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 12h20"/></svg>上下对照</button>
+        <button data-mode="sides"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 5v14"/></svg>左右对照</button>
+      </div>
+      <button hidden id="restore">返回示例</button>
+    </div>
+  </main>
+  <footer>
+    <span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg><span class="desktop">拖放视频到此页，</span>本地文件不会上传</span>
+    <span>Web　1.0 α</span>
+  </footer>
+  <div id="drop" hidden>松开以播放视频</div>
+  <dialog aria-labelledby="snippet">
+    <form method="dialog"><button aria-label="关闭">×</button></form>
+    <h2 id="snippet">嵌入 A5FX Player</h2>
+    <p>将脚本与视频放在网页目录下，替换视频路径即可。</p>
+    <pre><code>&lt;script defer src="./a5fx-player.js"&gt;&lt;/script&gt;
+&lt;a5fx-player src="./movie.mp4"&gt;&lt;/a5fx-player&gt;</code></pre>
+    <div class="actions"><a href="./a5fx-player.js" download>下载脚本</a><button class="primary" id="copy">复制代码</button></div>
+  </dialog>
+</body>
+</html>

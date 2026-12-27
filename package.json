@@ -1,0 +1,35 @@
+{
+  "name": "a5fx-player",
+  "version": "1.0.0-alpha.1",
+  "description": "A web component for video playback, zooming in on burned-in subtitles and stepping through frames.",
+  "author": "A5FX Player contributors",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "type": "module",
+  "files": ["dist/a5fx-player.js", "dist/a5fx-player.mjs", "dist/index.d.ts", "dist/subtitle-view.d.ts"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/a5fx-player.mjs"
+    },
+    "./a5fx-player.js": "./dist/a5fx-player.js"
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "prepack": "npm run build",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/demo.mjs",
+    "dev": "npm run build && vite preview --outDir standalone --host 127.0.0.1 --port 5195 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "check:package": "node scripts/check-package.mjs",
+    "test": "npm run build && playwright test",
+    "sample": "node scripts/sample.mjs"
+  },
+  "engines": { "node": ">=22.12" },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

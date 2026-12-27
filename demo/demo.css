@@ -1,0 +1,75 @@
+:root {
+  color-scheme: dark;
+  --bg:#101017; --panel:#201d28; --text:#fff7fc; --sub:#aba6b8; --accent:#ff9ec4;
+  --line:#fce6ff20; --wash:#fff3ff09; --glow:#aa3a720e;
+  background:var(--bg); color:var(--text);
+  font:14px/1.5 system-ui,"PingFang SC",sans-serif;
+}
+:root[data-theme=light] {
+  color-scheme:light;
+  --bg:#fff9fc; --panel:#fff; --text:#261c2a; --sub:#6e6573; --accent:#a72b5a;
+  --line:#42234321; --wash:#fff9; --glow:#df508115;
+}
+* { box-sizing:border-box }
+[hidden], [data-theme=light] .sun, [data-theme=dark] .moon { display:none!important }
+body {
+  min-height:100svh; margin:auto; width:min(1040px,92%,max(760px, (100svh - 295px) * 16 / 9));
+  background:radial-gradient(ellipse at 40% 0,var(--glow),transparent 70%) fixed;
+  padding:0 0 max(24px,env(safe-area-inset-bottom));
+}
+header,footer,.actions,.info,#chapters,footer span,button,a { display:flex; align-items:center }
+header { gap:16px; padding:24px 0 }
+#logo { width:196px; margin-left:-5px }
+.edition,#badge { color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,transparent); padding:3px 9px; border-radius:10px; font-size:12px }
+.edition { letter-spacing:.05em; font-weight:600 }
+.actions { margin-left:auto; gap:10px }
+button,a {
+  font:inherit; color:inherit; font-weight:550; gap:8px; justify-content:center; min-height:40px;
+  cursor:pointer; background:var(--wash); border:1px solid var(--line); border-radius:13px;
+  padding:0 15px; text-decoration:none; white-space:nowrap; transition:background .15s;
+}
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+button:hover,a:hover { background:var(--line) }
+button.primary { background:linear-gradient(120deg,#ffb3d0,#ff92b7); color:#431127; border-color:#ffd3e64f }
+button.primary:hover { background:#ffbad3 }
+#theme { border:none; background:transparent; width:40px; padding:0; color:var(--sub) }
+#theme:hover { color:var(--text) }
+svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round }
+a5fx-player { display:block; --a5fx-radius:16px }
+a5fx-player { box-shadow:0 14px 64px -28px #a735763a; border-radius:16px }
+.info { padding:24px 0; gap:20px; justify-content:space-between }
+.meta { min-width:0 }
+h1 { display:inline; font-size:21px; font-weight:650; overflow-wrap:anywhere }
+#badge { margin-left:12px; vertical-align:3px; border-radius:6px }
+p,footer { color:var(--sub) }
+.meta p { margin:5px 0 0; font-size:13px; font-variant-numeric:tabular-nums }
+#chapters { gap:8px }
+#chapters button { font-size:13px; padding:0 13px }
+#chapters svg { color:var(--accent) }
+footer { justify-content:space-between; padding-top:20px; border-top:1px solid var(--line); font-size:12px }
+footer svg { width:14px; margin-right:6px }
+#drop { display:grid; place-items:center; position:fixed; inset:12px; z-index:99999; pointer-events:none; background:#211126e0; color:white; border:2px dashed #ff9ec4; border-radius:20px; font-size:18px }
+dialog { width:min(490px,94vw); color:inherit; background:var(--panel); padding:24px; border:1px solid var(--line); border-radius:20px }
+dialog::backdrop { background:#060412aa; backdrop-filter:blur(8px) }
+dialog form { float:right }
+dialog form button { font-size:24px; border:none; background:none; padding:0 8px; min-height:28px }
+h2 { margin:0; font-size:18px }
+pre { overflow:auto; font:13px/1.9 ui-monospace,monospace; background:var(--bg); padding:15px; border-radius:12px; margin:18px 0 }
+dialog .actions { justify-content:flex-end }
+@media(max-width:760px) {
+  body { width:94% }
+  header { padding:14px 0; gap:8px }
+  #logo { width:154px }
+  .edition,#embed span,.desktop { display:none }
+  #embed,#theme { width:36px; padding:0; border:0; background:none; min-height:44px }
+  .actions { gap:4px }
+  .primary { font-size:13px; padding:0 11px; gap:6px }
+  .info { flex-wrap:wrap; padding:20px 0; gap:16px }
+  #chapters { width:100%; gap:6px }
+  #chapters button { min-height:44px; flex:1; padding:0; gap:5px }
+  a5fx-player { --a5fx-radius:10px }
+}
+@media(max-width:374px) {
+  #logo { width:126px }
+  #chapters svg, #open svg { display:none }
+}
