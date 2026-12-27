@@ -10,6 +10,18 @@
 
 下载[独立版 ZIP](https://github.com/a5566123s/A5FX-Player-Web/releases/download/v1.0.0-alpha.1/A5FX-Player-Web-1.0.0-alpha.1-standalone.zip)，解压后打开 `standalone/index.html` 即可离线使用。
 
+### CDN 引入
+
+将以下 HTML 复制到网页中，并将 `./movie.mp4` 替换为你的视频路径，无需 npm 安装或手动下载脚本。此示例使用 jsDelivr，版本固定为 `1.0.0-alpha.1`。升级时请同时更新 URL 和 `integrity` 校验值。
+
+```html
+<script defer
+  src="https://cdn.jsdelivr.net/npm/a5fx-player@1.0.0-alpha.1/dist/a5fx-player.js"
+  integrity="sha384-QHZ2h0K78BgA/vC9VQ2am5irshj7LMl7i3ONgJcfclpkQP3JpYA6mBD7XmqzR6vJ"
+  crossorigin="anonymous"></script>
+<a5fx-player src="./movie.mp4"></a5fx-player>
+```
+
 ### npm 安装
 
 当前预览版为 `1.0.0-alpha.1`。
