@@ -1,10 +1,19 @@
 # A5FX Player Web
 
-**1.0.0-alpha.1** · [npm 包](https://www.npmjs.com/package/a5fx-player) · [在线演示](https://www.wrp.name/a5fx-player/) · [MITNC-1.0 源码可用许可](LICENSE)
+**Web 1.0.0-alpha.1** · [在线演示](https://www.wrp.name/a5fx-player/) · [npm 包](https://www.npmjs.com/package/a5fx-player) · [Chrome 扩展 0.2.0](https://github.com/a5566123s/A5FX-Player-Web/releases/tag/chrome-v0.2.0) · [MITNC-1.0 源码可用许可](LICENSE)
 
 一个可直接嵌入网页的视频播放器，适合逐帧欣赏 OP / ED 里的特效字幕。每个实例只用一个 `<video>`。你可以看完整画面，也可以放大顶部、底部、左侧或右侧字幕，或同时对照上下两行、左右两列。
 
 ![A5FX Player 播放示例，暂停后可查看时间轴和逐帧控件](docs/player.png)
+
+## Chrome 扩展
+
+[下载 Chrome 扩展 ZIP · v0.2.0](https://github.com/a5566123s/A5FX-Player-Web/releases/download/chrome-v0.2.0/A5FX-Player-Chrome-0.2.0.zip) · [截图、使用说明与源码](extension/)
+
+桌面 Chrome 116 及以上版本可用。解压 ZIP，在 `chrome://extensions/` 开启「开发者模式」，点击「加载已解压的扩展程序」，选择直接包含 `manifest.json` 的文件夹。
+
+- **播放本地视频**　在新标签页点击扩展图标，选择视频或拖入文件。可离线使用，视频不会上传。在任意网页按 `Alt + Shift + L`（macOS 为 `Option + Shift + L`）可直接打开播放器。
+- **观看 B 站视频**　在哔哩哔哩普通视频页点击同一图标，打开字幕放大、双语对照和逐帧工具栏。再次点击即可关闭。
 
 ## 快速接入
 
@@ -139,6 +148,7 @@ npm run check:package
 ```
 
 - `src/` 为播放器组件，`demo/` 为本地播放器外壳，`public/` 为离线演示资源。
+- [`extension/`](extension/README.md) 复用播放器源码，单独安装依赖、测试并打包。Chrome 扩展通过 GitHub Releases 发布，不包含在 npm 包中。
 - `dist/` 包含浏览器脚本、ES 模块和类型声明。`standalone/` 可整体复制或作为静态网页部署。
 - `npm test` 先构建，再用 Playwright 运行 Chromium 和 WebKit 测试，使用本地 5196 端口。如 Chromium 缺少 H.264 解码器，可使用已安装的 Chrome 运行 `CHROME_CHANNEL=chrome npm test`。
 - `npm run check:package` 检查打包清单及两个脚本入口的许可声明。可用 `npm pack` 在本地生成安装包。

@@ -1,0 +1,122 @@
+:root {
+  color-scheme: light;
+  --paper: #fffafb; --ink: #302330; --sub: #756574; --accent: #96445d;
+  --glass: #fffc; --panel: #fff9fb; --edge: #9c627428; --hover: #ffe7ed;
+  --rim: #ffffffd9; --rose: #ffdeda; --mist: #e0e4ff; --tint: #fbe5f7; --thread: #cc7991;
+  --shadow: #76455f3b; --focus: #b74469; --radius: 18px;
+  background: var(--paper); color: var(--ink);
+  font: 14px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #17141f; --ink: #fff7fb; --sub: #c2b6c8; --accent: #ffb4c0;
+  --glass: #fff1; --panel: #292232; --edge: #ffe2f324; --hover: #ffd9ec1f;
+  --rim: #ffffff1a; --rose: #46273b; --mist: #302d4e; --tint: #392438; --thread: #efb4c1;
+  --shadow: #090615ad; --focus: #ffb9cc;
+}
+* { box-sizing: border-box }
+[hidden], [data-theme=dark] .moon, :root:not([data-theme=dark]) .sun { display: none !important }
+body {
+  font: inherit; margin: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+  width: min(1100px, 91vw, max(820px, (100svh - 360px) * 16 / 9));
+  padding: 20px 0 24px;
+}
+body::before, body::after {
+  content: ""; pointer-events: none; z-index: -1; position: fixed; inset: 0;
+}
+body::before {
+  background: radial-gradient(ellipse 55% 80% at 8% 95%, var(--rose),transparent),
+    radial-gradient(ellipse 45% 87% at 97% 25%, var(--mist),transparent),
+    radial-gradient(ellipse 45% 41% at 12% 0, var(--tint),transparent);
+}
+body::after {
+  --stripe: transparent 0 4px, var(--thread) 4px 5px, transparent 5px 7px, var(--thread) 7px 11px,
+            transparent 11px 13px, var(--thread) 13px 14px, transparent 14px 44px, var(--thread) 44px 45px, transparent 45px 74px;
+  background: repeating-linear-gradient(45deg,var(--stripe)), repeating-linear-gradient(-45deg,var(--stripe));
+  mask-image: linear-gradient(36deg, #000, transparent 22%, transparent 78%, #000);
+  opacity: .14;
+}
+button, input { font: inherit }
+button, .primary, footer span, .actions, header, .row, #info, #modes, form, dl div {
+  display: flex; align-items: center; gap: 8px;
+}
+button {
+  appearance: none; border: 1px solid var(--edge); border-radius: 22px; color: inherit;
+  background: var(--glass); padding: 0 16px; min-height: 39px; font-weight: 550;
+  justify-content: center; white-space: nowrap; cursor: pointer; transition: background-color .15s;
+}
+button:hover, button[aria-pressed=true] { background-color: var(--hover) }
+button[aria-pressed=true] { color: var(--accent); border-color: color-mix(in srgb,var(--accent) 32%,transparent) }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px }
+svg { flex: none; width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; fill: none }
+button.icon { background: transparent; border: none; min-width: 38px; padding: 0; color: var(--sub) }
+button.icon:hover { background: var(--hover); color: var(--ink) }
+header { gap: 15px; margin-bottom: 24px }
+#logo { width: 195px; margin-left: -5px }
+.edition { padding-left: 15px; border-left: 1px solid var(--edge); font-size: 13px; color: var(--sub); white-space: nowrap }
+.actions { margin-left: auto; gap: 11px }
+.primary {
+  background: linear-gradient(115deg,#ffc2c7,#ffa6b6); color: #46182b;
+  border: 1px solid #fff6; border-radius: 14px; font-weight: 650;
+  box-shadow: inset 0 1px #fffa, 0 4px 15px #a73c6130;
+}
+.primary:hover, #welcome:hover .primary { background: linear-gradient(115deg,#ffced3,#ffb4c0) }
+a5fx-player, #welcome {
+  width: 100%; border-radius: var(--radius); --a5fx-radius: var(--radius);
+  box-shadow: 0 20px 55px -20px var(--shadow), 0 0 0 5px var(--rim);
+}
+a5fx-player { overflow: clip }
+#welcome {
+  flex-direction: column; justify-content: flex-end; aspect-ratio: 16/9; min-height: 250px; gap: 14px;
+  border: 0; padding: 0 0 7%; color: #fff9fc;
+  background: linear-gradient(transparent 46%,#160c2921 61%,#140e29b5 100%), url("lake.webp") center / cover;
+}
+#welcome .primary { padding: 0 28px; min-height: 54px; font-size: 17px; gap: 11px; border-radius: 18px; box-shadow: 0 4px 23px #19073147, inset 0 1px #fffa }
+#welcome svg { width: 22px; height: 22px }
+.hint { letter-spacing: .05em; font-size: 14px; font-weight: 500; text-shadow: 0 1px 6px #1f0926, 0 1px 2px #1f0926 }
+#info, footer, dl div, form { justify-content: space-between }
+#info { padding-top: 24px; gap: 18px }
+.meta, h1 { min-width: 0 }
+h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 19px; margin: 0; font-weight: 650 }
+#close { min-height: 26px; min-width: 26px }
+#close svg, footer svg { width: 15px; height: 15px }
+#details, footer, dialog p, dd { color: var(--sub); font-variant-numeric: tabular-nums }
+#details { font-size: 13px; margin: 4px 0 0 }
+#modes button { padding: 0 13px; font-size: 13px }
+#modes svg { color: var(--accent); width: 17px }
+footer { display: flex; align-items: center; border-top: 1px solid var(--edge); margin-top: 24px; padding-top: 17px; font-size: 12px }
+#drop, #message { position: fixed; z-index: 2147483647; border-radius: 18px; pointer-events: none }
+#drop { display: grid; place-items: center; inset: 12px; border: 2px dashed var(--accent); background: color-mix(in srgb,var(--panel) 90%,transparent); font-size: 21px }
+#message { bottom: 20px; left: 50%; transform: translateX(-50%); padding: 13px 21px; color: white; background: #301f32f5; width: max-content; max-width: 91vw; box-shadow: 0 4px 16px var(--shadow) }
+dialog { width: min(410px,91vw); padding: 18px 24px; color: var(--ink); background: var(--panel); border-radius: 20px; border: 1px solid var(--edge) }
+dialog::backdrop { background: #1c112951; backdrop-filter: blur(9px) }
+h2 { font-size: 18px; margin: 0 }
+dl div { min-height: 40px; border-bottom: 1px solid var(--edge) }
+dd { margin: 0; font-size: 13px }
+kbd { font: inherit; padding: 2px 7px; border: 1px solid var(--edge); border-radius: 6px; background: var(--glass) }
+dialog p { margin: 0; font-size: 13px }
+@media(max-height:820px) and (min-width:761px) {
+  body { padding: 10px 0 14px; width: min(91vw,max(810px,(100svh - 302px) * 16 / 9)) }
+  header { margin-bottom: 14px }
+  #info { padding-top: 14px }
+  footer { margin-top: 15px; padding-top: 10px }
+}
+@media(max-width:760px) {
+  :root { --radius: 12px }
+  body { width: 94vw; justify-content: flex-start }
+  header, .actions { gap: 6px }
+  #logo { width: 156px }
+  .edition, #keys span { display: none }
+  #keys { padding: 0; width: 38px }
+  #info { align-items: stretch; flex-direction: column; gap: 16px }
+  #modes { gap: 5px }
+  #modes button { flex: 1; padding: 0 5px; gap: 5px }
+  #welcome { gap: 10px }
+  #welcome .primary { min-height: 46px; font-size: 15px; padding: 0 20px }
+  #open { padding: 0 10px; font-size: 13px }
+  footer { margin-top: 18px }
+}
+@media(max-width:400px) {
+  #logo { width: 130px }
+  #version, #open svg, #modes svg { display: none }
+}

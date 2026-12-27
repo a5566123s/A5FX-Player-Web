@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "A5FX Player",
+  "version": "0.2.0",
+  "minimum_chrome_version": "116",
+  "description": "离线播放本地视频，或在哔哩哔哩视频页开启字幕放大、双语对照和逐帧工具栏。",
+  "permissions": ["activeTab", "scripting"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "A5FX Player：切换哔哩哔哩视频工具栏或打开本地播放器",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+V"
+      }
+    },
+    "open-local": {
+      "suggested_key": {
+        "default": "Alt+Shift+L",
+        "mac": "Option+Shift+L"
+      },
+      "description": "打开 A5FX 本地播放器"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>本地播放 · A5FX Player</title>
+  <link rel="icon" href="icons/48.png">
+  <link rel="stylesheet" href="local.css">
+  <script defer src="local.js"></script>
+</head>
+<body>
+  <header>
+    <img id="logo" alt="A5FX Player" src="logo-light.png">
+    <span class="edition">本地播放</span>
+    <div class="actions">
+      <button id="theme" class="icon" aria-label="切换主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="moon" d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+      <button id="keys" aria-label="快捷键" title="快捷键" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8 15.3h8"/></svg>
+        <span>快捷键</span>
+      </button>
+      <button id="open" class="primary" title="打开视频 (O)" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V6q0-2 2-2h5l3 3h7q2 0 2 2v1M2 19l3-9h17l-3 10H3Z"/></svg>打开视频
+      </button>
+      <input type="file" id="file" accept="video/*,.mkv,.mov,.m4v,.webm,.mp4,.ogv,.avi" hidden>
+    </div>
+  </header>
+  <main>
+    <button id="welcome" aria-label="打开本地视频" aria-keyshortcuts="O">
+      <span class="primary">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V6q0-2 2-2h5l3 3h7q2 0 2 2v1M2 19l3-9h17l-3 10H3Z"/></svg>
+        打开本地视频
+      </span>
+      <span class="hint">或将视频拖放到这里</span>
+    </button>
+    <div id="stage"></div>
+    <div id="info" hidden>
+      <div class="meta">
+        <div class="row">
+          <h1 id="name" dir="auto"></h1>
+          <button class="icon" id="close" aria-label="关闭视频" title="关闭视频">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg>
+          </button>
+        </div>
+        <p id="details"></p>
+      </div>
+      <div id="modes" role="group" aria-label="快速切换画面">
+        <button data-mode="full"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>完整画面</button>
+        <button data-mode="dual"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 12h20"/></svg>上下对照</button>
+        <button data-mode="sides"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 5v14"/></svg>左右对照</button>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>仅在本机播放，文件不会上传</span>
+    <span id="version"></span>
+  </footer>
+  <div id="drop" hidden>松开以播放视频</div>
+  <div id="message" role="alert" hidden></div>
+  <dialog aria-labelledby="help-title">
+    <form method="dialog">
+      <h2 id="help-title">快捷键</h2>
+      <button class="icon" aria-label="关闭快捷键"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+    </form>
+    <dl>
+      <div><dt>打开本地播放器</dt><dd id="shortcut"></dd></div>
+      <div><dt>选择视频</dt><dd><kbd>O</kbd></dd></div>
+      <div><dt>播放 / 暂停</dt><dd><kbd>空格</kbd> 或 <kbd>K</kbd></dd></div>
+      <div><dt>上一帧 / 下一帧</dt><dd><kbd>,</kbd> <kbd>.</kbd></dd></div>
+      <div><dt>后退 / 前进 5 秒</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+      <div><dt>静音 / 恢复声音</dt><dd><kbd>M</kbd></dd></div>
+      <div><dt>画中画</dt><dd><kbd>P</kbd></dd></div>
+      <div><dt>网页全屏 / 系统全屏</dt><dd><kbd>W</kbd> <kbd>F</kbd></dd></div>
+    </dl>
+    <p>在播放器中使用播放快捷键。视频能否播放取决于 Chrome 和设备支持的编码。</p>
+  </dialog>
+</body>
+</html>

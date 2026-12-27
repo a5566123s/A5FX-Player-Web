@@ -1,0 +1,18 @@
+{
+  "name": "a5fx-player-extension",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "npm run build && node pack.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:bili": "npm run build && node tests/bilibili.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@playwright/test": "1.66.1",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.2"
+  }
+}
