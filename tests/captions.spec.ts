@@ -23,6 +23,9 @@ test('two players, on-demand SRT, delay, scale, invalid input and media replacem
   expect(scripts).toHaveLength(1);
   const source=a.locator('[data-overlay=original]');
   const height=()=>source.evaluate((c:HTMLCanvasElement)=>{
+    // The renderer resets the canvas while applying a new text scale.
+    // Let expect.poll wait for the next bitmap before reading its pixels.
+    if (!c.width || !c.height) return 0;
     const ctx=c.getContext('2d')!,d=ctx.getImageData(0,0,c.width,c.height).data;
     let first=c.height,last=-1;
     for(let i=3;i<d.length;i+=4)if(d[i]>40){const y=Math.floor(i/4/c.width);first=Math.min(first,y);last=y}
