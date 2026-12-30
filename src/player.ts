@@ -1,3 +1,5 @@
+import { continuous } from './subtitle/edge-stream.mjs';
+import { movieTime } from './movie-time';
 import { setupFrameHold } from './frame-hold';
 import { setupPlayerTouch } from './player-touch';
 import { setupSurface } from './player-surface';
@@ -13,7 +15,7 @@ type Video = HTMLVideoElement & {
 };
 interface Playback { time: number; volume: number; muted: boolean; rate: number; paused: boolean }
 
-export function initPlayer(root: HTMLElement) {
+export function initPlayer(root: HTMLElement, exactStep?: (direction: number) => boolean, file?: File, stepPending?: () => boolean) {
   const scope = root.getRootNode() as ShadowRoot;
   const low = root.dataset.low;
   const video = root.querySelector<Video>('[data-video]');
@@ -58,6 +60,17 @@ export function initPlayer(root: HTMLElement) {
   let buffering: ReturnType<typeof setInterval> | undefined;
   let saved: Playback = { time: 0, volume: 1, muted: false, rate: 1, paused: false };
   let metadata = false;
+  const timeline = movieTime(video);
+  const loop = root.querySelector<HTMLInputElement>('[data-loop]')!;
+  const loopInfo = root.querySelector<HTMLElement>('[data-loop-info]')!;
+  const webkit = /Apple Computer/.test(navigator.vendor) || /iP(hone|ad|od)/.test(navigator.userAgent);
+  const eligible = webkit && !!file && (/\.mp4$/i.test(file.name) || file.type === 'video/mp4');
+  let useNative = false;
+  let streaming = false;
+  const updateLoop = () => {
+    loop.checked = video.loop;
+    loopInfo.textContent = !video.loop ? '' : streaming ? '连续缓冲' : '原生循环';
+  };
 
   const announce = (message = '', recovery = false) => {
     if (status.textContent !== message) status.textContent = message;
@@ -67,8 +80,8 @@ export function initPlayer(root: HTMLElement) {
   };
   let previewTime: number | undefined;
   const syncControls = () => {
-    const duration = metadata && Number.isFinite(video.duration) ? video.duration : 0;
-    const elapsed = previewTime ?? (duration ? video.currentTime : saved.time);
+    const duration = metadata && Number.isFinite(timeline.duration) ? timeline.duration : 0;
+    const elapsed = previewTime ?? (duration ? timeline.now : saved.time);
     seek.disabled = !duration;
     seek.max = String(duration);
     seek.value = String(elapsed);
@@ -94,7 +107,7 @@ export function initPlayer(root: HTMLElement) {
     buffering = undefined;
   };
   const snapshot = (): Playback => ({
-    time: metadata ? video.currentTime : saved.time, volume: video.volume, muted: video.muted,
+    time: metadata ? timeline.now : saved.time, volume: video.volume, muted: video.muted,
     rate: video.playbackRate, paused: metadata && !video.error ? video.paused : !intent,
   });
   const unload = () => {
@@ -176,7 +189,7 @@ export function initPlayer(root: HTMLElement) {
     video.addEventListener('loadedmetadata', () => {
       if (!active()) return;
       metadata = true;
-      if (from.time > 0 && Number.isFinite(video.duration)) video.currentTime = Math.min(from.time, Math.max(0, video.duration - 0.05));
+      if (from.time > 0 && Number.isFinite(timeline.duration)) timeline.seek(Math.min(from.time, Math.max(0, timeline.duration - 0.05)));
       markProgress();
       syncControls();
     }, { signal, once: true });
@@ -214,7 +227,23 @@ export function initPlayer(root: HTMLElement) {
       syncControls();
     }, { signal });
     video.preload = from.paused ? 'metadata' : 'none';
-    video.src = url;
+    // Bind only one source to the existing element. Unsupported MP4 layouts
+    // and unavailable MediaSource implementations fall back once per file.
+    const onStreamError = (reason: string) => {
+      if (!active() || useNative) return;
+      useNative = true;
+      const position = metadata ? snapshot() : from;
+      recovery = open(codec, quality, position);
+      loopInfo.title = reason;
+    };
+    const stream = eligible && file && video.loop && !useNative
+      ? continuous(file, signal, onStreamError) : null;
+    streaming = !!stream;
+    if (stream) {
+      video.preload = 'auto';
+      stream.bind(video);
+    } else video.src = url;
+    updateLoop();
     video.playbackRate = from.rate;
     rate.value = String(from.rate);
     syncControls();
@@ -236,13 +265,21 @@ export function initPlayer(root: HTMLElement) {
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
   const play = () => {
-    if (!video.hasAttribute('src') || video.error) {
+    if ((!video.hasAttribute('src') && !video.srcObject) || video.error) {
       const playback = open(codec, quality, { ...saved, paused: false });
       toggle.focus({ preventScroll: true });
       return playback;
     }
     return video.play();
   };
+  const setLoop = () => {
+    updateLoop();
+    if (!eligible || useNative || !cancel || video.loop === streaming) return;
+    const position = snapshot();
+    void open(codec, quality, position);
+  };
+  loop.addEventListener('change', () => scope.host.toggleAttribute('loop', loop.checked), options);
+  updateLoop();
   start.addEventListener('click', play, options);
   select?.addEventListener('change', () => {
     open(codec, select.value === '4' ? '4' : '2', snapshot());
@@ -272,19 +309,20 @@ export function initPlayer(root: HTMLElement) {
       syncControls();
     }, togglePlayback);
   seek.addEventListener('input', () => {
-    if (metadata) video.currentTime = Number(seek.value);
+    if (metadata) timeline.seek(Number(seek.value));
   }, options);
   function stepFrame(direction: number) {
-    if (!video || !metadata || video.error || !Number.isFinite(video.duration)) return;
+    if (!video || !metadata || video.error || !Number.isFinite(timeline.duration)) return;
     intent = false;
     video.pause();
+    if (exactStep?.(direction)) {syncControls();return;}
     // Aim inside each frame to avoid rounding back across a timestamp boundary.
-    const index = Math.floor(video.currentTime / frameDuration + 0.0001);
+    const index = Math.floor(timeline.now / frameDuration + 0.0001);
     const target = index + direction;
-    video.currentTime = Math.min(Math.max(0, video.duration - 0.001), Math.max(0, (target + 0.5) * frameDuration));
+    timeline.seek(Math.min(Math.max(0, timeline.duration - 0.001), Math.max(0, (target + 0.5) * frameDuration)));
     syncControls();
   }
-  const cancelHold = setupFrameHold(frames, video, stepFrame, listeners.signal);
+  const cancelHold = setupFrameHold(frames, video, stepFrame, listeners.signal, stepPending);
   help.addEventListener('click', () => guide.showModal(), options);
   root.addEventListener('keydown', event => {
     if (controls.hidden || guide.open || event.defaultPrevented || event.isComposing || event.ctrlKey ||
@@ -295,7 +333,7 @@ export function initPlayer(root: HTMLElement) {
     if (key === ',' || key === '.' || key === '，' || key === '。') {
       stepFrame(key === ',' || key === '，' ? -1 : 1);
     } else if (key === 'arrowleft' || key === 'arrowright') {
-      if (metadata) video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + (key === 'arrowleft' ? -5 : 5)));
+      if (metadata) timeline.seek(Math.max(0, Math.min(timeline.duration, timeline.now + (key === 'arrowleft' ? -5 : 5))));
     } else {
       if (event.repeat) {
         if (key === ' ') event.preventDefault();
@@ -421,5 +459,5 @@ export function initPlayer(root: HTMLElement) {
     listeners.abort();
     unload();
   };
-  return { play, destroy, setView: subtitle.setView };
+  return { play, destroy, setLoop, setView: subtitle.setView };
 }

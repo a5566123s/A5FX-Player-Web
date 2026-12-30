@@ -1,3 +1,5 @@
+import { subtitleSession, type SubtitleFactory, type SubtitleState } from './subtitles.js';
+export type { SubtitleState } from './subtitles.js';
 import template from './player.html?raw';
 import css from './player.css?inline';
 import { initPlayer } from './player';
@@ -11,6 +13,8 @@ export class A5FXPlayer extends HTMLElement {
   static readonly observedAttributes = [...sources, 'poster', 'theme', 'loop'];
   readonly #scope = this.attachShadow({ mode: 'open' });
   readonly #system = matchMedia('(prefers-color-scheme: dark)');
+  static subtitleFactory?: SubtitleFactory;
+  #subtitles?: ReturnType<typeof subtitleSession>;
   #controller?: ReturnType<typeof initPlayer>;
   #file?: File;
   #objectURL?: string;
@@ -31,7 +35,10 @@ export class A5FXPlayer extends HTMLElement {
     if (!this.isConnected || !this.#scope.firstChild) return;
     if (name === 'theme') this.#applyTheme();
     else if (name === 'poster') this.#applyPoster();
-    else if (name === 'loop') this.video!.loop = this.hasAttribute('loop');
+    else if (name === 'loop') {
+      this.video!.loop = this.hasAttribute('loop');
+      this.#controller?.setLoop();
+    }
     else this.#mount();
   }
 
@@ -59,6 +66,21 @@ export class A5FXPlayer extends HTMLElement {
     this.#controller.setView(view);
   }
 
+  /** Attach a local ASS, SSA or SRT file to the current media. */
+  async loadSubtitle(file: File): Promise<void> {
+    if (!this.#subtitles) throw Error('请先选择视频。');
+    await this.#subtitles.loadSubtitle(file);
+  }
+
+  async addFonts(files: Iterable<File>, options: { cache?: boolean } = {}): Promise<void> {
+    if (!this.#subtitles) throw Error('请先选择视频。');
+    await this.#subtitles.addFonts([...files], options.cache);
+  }
+
+  async removeSubtitle(): Promise<void> { await this.#subtitles?.clear(); }
+  get subtitleState(): SubtitleState | null { return this.#subtitles?.state() ?? null; }
+  openSubtitleSettings(tab: 'track'|'fonts' = 'track') {this.#subtitles?.open(tab==='fonts')}
+
   #applyTheme = () => {
     const theme = this.getAttribute('theme');
     this.#scope.querySelector<HTMLElement>('.player')!.dataset.theme =
@@ -74,6 +96,8 @@ export class A5FXPlayer extends HTMLElement {
   }
 
   #release() {
+    this.#subtitles?.destroy();
+    this.#subtitles = undefined;
     this.#controller?.destroy();
     this.#controller = undefined;
     if (this.#objectURL) URL.revokeObjectURL(this.#objectURL);
@@ -106,7 +130,8 @@ export class A5FXPlayer extends HTMLElement {
       root.querySelector('[data-player-status]')!.textContent = '请先选择视频';
       return;
     }
-    this.#controller = initPlayer(root);
+    this.#subtitles = subtitleSession(this.#scope, video, this.#file);
+    this.#controller = initPlayer(root, this.#subtitles.step, this.#file, this.#subtitles.stepPending);
   }
 }
 

@@ -27,7 +27,7 @@
       <button id="open" class="primary" title="打开视频 (O)" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V6q0-2 2-2h5l3 3h7q2 0 2 2v1M2 19l3-9h17l-3 10H3Z"/></svg>打开视频
       </button>
-      <input type="file" id="file" accept="video/*,.mkv,.mov,.m4v,.webm,.mp4,.ogv,.avi" hidden>
+      <input type="file" id="file" multiple accept="video/*,.ass,.ssa,.srt,.ttf,.otf,.zip,.mkv,.mov,.m4v,.webm,.mp4,.ogv,.avi" hidden>
     </div>
   </header>
   <main>
@@ -36,7 +36,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V6q0-2 2-2h5l3 3h7q2 0 2 2v1M2 19l3-9h17l-3 10H3Z"/></svg>
         打开本地视频
       </span>
-      <span class="hint">或将视频拖放到这里</span>
+      <span class="hint">也可一起拖入视频、ASS / SRT 和字体</span>
     </button>
     <div id="stage"></div>
     <div id="info" hidden>
@@ -60,7 +60,7 @@
     <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>仅在本机播放，文件不会上传</span>
     <span id="version"></span>
   </footer>
-  <div id="drop" hidden>松开以播放视频</div>
+  <div id="drop" hidden>松开以载入视频、字幕或字体</div>
   <div id="message" role="alert" hidden></div>
   <dialog aria-labelledby="help-title">
     <form method="dialog">

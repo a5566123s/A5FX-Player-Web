@@ -88,6 +88,11 @@
           </button>
         </div>
       </div>
+      <div class="track-actions">
+        <button id="manageTrack" type="button">外挂字幕</button>
+        <span id="trackSummary">ASS · SRT</span>
+        <button id="manageFonts" type="button">字体管理</button>
+      </div>
       <p class="view-status" role="status" data-view-status></p>
     </div>
     <dialog class="screen-guide" aria-labelledby="player-guide-title">
@@ -118,6 +123,43 @@
       <p>轻点上一帧或下一帧移动一帧，长按连续逐帧，松手或滑出按钮即停。暂停时可查看毫秒、估算帧号（F）与帧率（FPS）。</p>
       <p>点「字幕」选择横排或竖排，放大单侧或对照上下两行、左右两列。长句被裁切时调低倍率。收起面板保留模式，点「完整」恢复原画。画中画和手机原生全屏显示原画。</p>
       <p>AV1 / H.264 切换编码，Mbps 切换码率，× 调整倍速。可用选项取决于片源和设备。键盘聚焦滑块时，方向键微调滑块。</p>
+    </dialog>
+    <dialog id="subtitleSettings" aria-label="外挂字幕与字体">
+      <header>
+        <div class="track-tabs">
+          <button type="button" id="trackTab">外挂字幕</button>
+          <button type="button" id="fontTab">字体管理</button>
+        </div>
+        <button type="button" id="done" aria-label="关闭字幕设置">×</button>
+      </header>
+      <div id="trackPanel">
+        <div class="track-row">
+          <b id="trackName">未加载外挂字幕</b>
+          <button id="removeTrack" type="button" disabled>移除</button>
+        </div>
+        <label class="track-picker">＋ 选择 ASS 或 SRT 文件<input id="ass" type="file" accept=".ass,.ssa,.srt"></label>
+        <label class="track-check"><input type="checkbox" data-loop> 循环播放 <small data-loop-info></small></label>
+        <label class="track-row">字幕延迟<input id="delay" type="range" min="-5000" max="5000" step="10" value="0"><output id="delayValue">0 ms</output></label>
+        <label class="track-row">文字大小<input id="textScale" type="range" min="50" max="200" step="5" value="100"><output id="textScaleValue">100%</output></label>
+        <label class="track-row">字幕分辨率<select id="resolution">
+          <option value="2160">原始分辨率 · 最高 4K</option>
+          <option value="1080">最高 1080p</option><option value="720">最高 720p</option>
+        </select></label>
+        <div class="track-row"><span>实际画布</span><output id="canvasSize"></output></div>
+        <small>正值使字幕延后。观看外挂字幕请使用网页全屏。</small>
+      </div>
+      <div id="fontPanel" hidden>
+        <label class="track-picker">＋ 导入 TTF、OTF 或字体 ZIP<input id="fontFiles" type="file" multiple accept=".otf,.ttf,.zip"></label>
+        <label class="track-check"><input type="checkbox" id="remember"> 在此设备缓存导入的字体</label>
+        <b id="fontCount"></b>
+        <div id="fontNeeds"></div>
+        <details><summary id="libraryInfo">查看字体库</summary>
+          <div class="track-row"><span id="cacheStats"></span><button id="clearCache" type="button">清空缓存</button></div>
+          <div id="fontLibrary"></div>
+        </details>
+      </div>
+      <p id="engineStatus" role="status"></p>
+      <p id="fontStatus" role="status"></p>
     </dialog>
     <div class="player-status">
       <p role="status" data-player-status></p>

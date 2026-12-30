@@ -1,10 +1,13 @@
 {
   "manifest_version": 3,
   "name": "A5FX Player",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "minimum_chrome_version": "116",
-  "description": "离线播放本地视频，或在哔哩哔哩视频页开启字幕放大、双语对照和逐帧工具栏。",
-  "permissions": ["activeTab", "scripting"],
+  "description": "在本地播放器离线加载视频、ASS / SRT 和字体，或在哔哩哔哩视频页开启字幕放大、双语对照和逐帧工具栏。",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
   "background": {
     "service_worker": "background.js"
   },
@@ -36,5 +39,8 @@
       },
       "description": "打开 A5FX 本地播放器"
     }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
   }
 }

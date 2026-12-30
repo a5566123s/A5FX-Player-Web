@@ -25,7 +25,7 @@
       <button class="primary" id="open">
         <svg viewBox="0 0 24 24"><path d="M2 18V5a1 1 0 0 1 1-1h6l3 3h8v3M2 19l3-9h17l-3 10H2Z"/></svg>打开视频
       </button>
-      <input type="file" id="file" accept="video/*,.mkv,.mov,.m4v,.webm" hidden>
+      <input type="file" id="file" multiple accept="video/*,.ass,.ssa,.srt,.ttf,.otf,.zip,.mkv,.mov,.m4v,.webm" hidden>
     </div>
   </header>
   <main>
@@ -43,17 +43,18 @@
     </div>
   </main>
   <footer>
-    <span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg><span class="desktop">拖放视频到此页，</span>本地文件不会上传</span>
-    <span>Web　1.0 α</span>
+    <span><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg><span class="desktop">可拖入视频、字幕和字体，</span>本地文件不会上传</span>
+    <span>Web 1.0.0-alpha.2</span>
   </footer>
-  <div id="drop" hidden>松开以播放视频</div>
+  <p id="importStatus" role="status"></p>
+  <div id="drop" hidden>松开以载入视频、字幕或字体</div>
   <dialog aria-labelledby="snippet">
     <form method="dialog"><button aria-label="关闭">×</button></form>
     <h2 id="snippet">嵌入 A5FX Player</h2>
     <p>将脚本与视频放在网页目录下，替换视频路径即可。</p>
     <pre><code>&lt;script defer src="./a5fx-player.js"&gt;&lt;/script&gt;
 &lt;a5fx-player src="./movie.mp4"&gt;&lt;/a5fx-player&gt;</code></pre>
-    <div class="actions"><a href="./a5fx-player.js" download>下载脚本</a><button class="primary" id="copy">复制代码</button></div>
+    <div class="actions"><a href="./a5fx-player.full.js" download="a5fx-player.js">下载脚本</a><button class="primary" id="copy">复制代码</button></div>
   </dialog>
 </body>
 </html>

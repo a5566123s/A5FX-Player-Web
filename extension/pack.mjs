@@ -5,7 +5,8 @@ import { unzipSync, zipSync } from 'fflate';
 // Explicit list keeps test media, local screenshots and stale build files out of releases.
 const files = {};
 for (const path of [
-  'manifest.json', 'LICENSE', 'background.js', 'content.js',
+  'manifest.json', 'LICENSE', 'a5fx-subtitles.js', 'THIRD-PARTY.txt',
+  'font-worker.js','default.ttf','libass.js','libass-simd.js','libass.wasm','libass-simd.wasm', 'background.js', 'content.js',
   'icons/16.png', 'icons/32.png', 'icons/48.png', 'icons/128.png',
   'local.html', 'local.css', 'local.js', 'logo-dark.png', 'logo-light.png', 'lake.webp'
 ]) {

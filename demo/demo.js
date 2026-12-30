@@ -3,6 +3,7 @@ const player = get('a5fx-player');
 const input = get('#file');
 const dialog = get('dialog');
 const sample = player.src;
+function notify(text) { get('#importStatus').textContent=text; }
 get('#theme').onclick = () => {
   const light = document.documentElement.dataset.theme === 'dark';
   const theme = light ? 'light' : 'dark';
@@ -14,7 +15,8 @@ get('#theme').onclick = () => {
 
 function showFile(file) {
   if (!file) return;
-  player.removeAttribute('loop');
+  // Drop only the sample's automatic loop, keep an explicit local selection.
+  if (player.src === sample) player.removeAttribute('loop');
   player.loadFile(file);
   get('#title').textContent = file.name;
   get('#details').textContent = '本地视频　·　' + (file.size / 1048576).toFixed(1) + ' MB';
@@ -25,7 +27,7 @@ function showFile(file) {
 }
 
 get('#open').onclick = () => input.click();
-input.onchange = () => { showFile(input.files[0]); input.value = ''; };
+input.onchange = () => { handleFiles([...input.files]); input.value = ''; };
 get('#restore').onclick = () => {
   player.src = sample;
   player.setAttribute('loop', '');
@@ -45,7 +47,7 @@ window.addEventListener('dragleave', event => {
 window.addEventListener('drop', event => {
   event.preventDefault();
   get('#drop').hidden = true;
-  showFile(event.dataTransfer.files[0]);
+  handleFiles([...event.dataTransfer.files]);
 });
 for (const button of document.querySelectorAll('[data-mode]')) {
   button.onclick = async () => {
@@ -53,7 +55,7 @@ for (const button of document.querySelectorAll('[data-mode]')) {
     const mode = button.dataset.mode;
     player.setView(mode);
     try { await player.play(); } catch { return; }
-    if (video === player.video && mode !== 'full') video.currentTime = mode === 'dual' ? 0 : 8;
+    if (video === player.video && mode !== 'full' && player.src===sample && !player.subtitleState?.name) video.currentTime = mode === 'dual' ? 0 : 8;
   };
 }
 get('#embed').onclick = () => {
@@ -69,3 +71,24 @@ get('#copy').onclick = async () => {
     get('#copy').textContent = '已选中，请手动复制';
   }
 };
+
+async function handleFiles(files) {
+  const videos = files.filter(f=>f.type.startsWith('video/') || /\.(mp4|mov|webm|m4v|mkv|ogv|avi)$/i.test(f.name));
+  const tracks = files.filter(f=>/\.(ass|ssa|srt)$/i.test(f.name));
+  const fonts = files.filter(f=>/\.(ttf|otf|zip)$/i.test(f.name));
+  if (videos.length>1) return notify('请一次拖入一个视频。');
+  if (tracks.length>1) return notify('请一次选择一个字幕文件。');
+  if (files.length!==videos.length+tracks.length+fonts.length) return notify('请选择视频文件、ASS / SRT 或字体。');
+  if (videos.length && !videos[0].size) return notify('文件为空，请重新选择视频。');
+  notify('');
+  if (videos.length) showFile(videos[0]);
+  if (!player) return notify('请先选择视频文件，或将视频和字幕一起拖入。');
+  const target=player, media=player.video;
+  try {
+    if(fonts.length) await target.addFonts(fonts);
+    if(media!==target.video || player!==target) return;
+    if(tracks.length) await target.loadSubtitle(tracks[0]);
+  } catch(e) {
+    if(player===target && target.video===media && e.name!=='AbortError') notify(e.message);
+  }
+}

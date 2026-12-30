@@ -1,3 +1,4 @@
+import { buildSubtitles } from '../scripts/subtitles.mjs';
 import { build } from 'esbuild';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
@@ -32,8 +33,9 @@ for (const name of ['logo-dark.png', 'logo-light.png']) {
   await copyFile('../public/' + name, out + '/' + name);
 }
 await build({
-  entryPoints: ['src/local.js'], outfile: out + '/local.js', bundle: true,
+  entryPoints: ['src/local.js'], define:{'import.meta.url':'document.currentScript.src'}, outfile: out + '/local.js', bundle: true,
   format: 'iife', target: 'chrome116', charset: 'utf8',
   loader: { '.html': 'text', '.css': 'text' },
   banner: { js: '/*!\n' + await readFile('../LICENSE', 'utf8') + '\n*/' }
 });
+await buildSubtitles(true);

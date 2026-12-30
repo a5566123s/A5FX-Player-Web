@@ -1,6 +1,6 @@
 // Single taps still use the native click, including keyboard and assistive activation.
 export function setupFrameHold(buttons: NodeListOf<HTMLButtonElement>, video: HTMLVideoElement,
-  step: (direction: number) => void, signal: AbortSignal) {
+  step: (direction: number) => void, signal: AbortSignal, stepPending?: () => boolean) {
   const options = { signal };
   let active: HTMLButtonElement | undefined;
   let pointer = -1;
@@ -21,11 +21,16 @@ export function setupFrameHold(buttons: NodeListOf<HTMLButtonElement>, video: HT
     if (!active || active.disabled || video.error || document.hidden) return cancel();
     suppress = active;
     active.setAttribute('data-holding', '');
-    // Never queue seeks while a previous frame is still decoding.
+    // Decoding may finish before the ASS worker commits the paired frame.
+    // Only throttle automatic repeats. A click still advances the target.
     if (!video.seeking) {
+      if (stepPending?.()) {
+        timer = setTimeout(repeat, 16);
+        return;
+      }
       const before = video.currentTime;
       step(Number(active.dataset.frame));
-      if (video.currentTime === before) return stop();
+      if (video.currentTime === before && !stepPending?.()) return stop();
     }
     timer = setTimeout(repeat, 125);
   }

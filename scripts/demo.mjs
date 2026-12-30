@@ -5,7 +5,7 @@ import { basename } from 'node:path';
 const files = [
   'demo/index.html', 'demo/demo.css', 'demo/demo.js',
   'public/icon.png', 'public/logo-dark.png', 'public/logo-light.png',
-  'public/poster.jpg', 'public/sample.mp4', 'dist/a5fx-player.js', 'LICENSE',
+  'public/poster.jpg', 'public/sample.mp4', 'dist/a5fx-player.js','dist/a5fx-subtitles.js','dist/a5fx-player.full.js','dist/THIRD-PARTY.txt', 'LICENSE',
 ];
 const names = new Set(files.map(file => basename(file)));
 await mkdir('standalone', { recursive: true });

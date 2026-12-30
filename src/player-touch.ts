@@ -1,3 +1,4 @@
+import { movieTime } from './movie-time';
 import { timecode } from './model';
 
 interface Swipe {
@@ -9,6 +10,7 @@ interface Swipe {
 export function setupPlayerTouch(video: HTMLVideoElement, viewport: HTMLElement, hint: HTMLElement, signal: AbortSignal,
   preview: (time?: number) => void, tap: () => void) {
   const options = { signal };
+  const timeline = movieTime(video);
   let swipe: Swipe | undefined;
   let suppressClick = false;
   let hideTimer: ReturnType<typeof setTimeout> | undefined;
@@ -33,10 +35,10 @@ export function setupPlayerTouch(video: HTMLVideoElement, viewport: HTMLElement,
       cancel();
       return;
     }
-    if (event.pointerType !== 'touch' || !video.readyState || video.error || !Number.isFinite(video.duration)) return;
+    if (event.pointerType !== 'touch' || !video.readyState || video.error || !Number.isFinite(timeline.duration)) return;
     const { width, height } = viewport.getBoundingClientRect();
     swipe = { id: event.pointerId, x: event.clientX, y: event.clientY, width, height,
-      start: video.currentTime, volume: video.volume, muted: video.muted };
+      start: timeline.now, volume: video.volume, muted: video.muted };
   }, options);
 
   viewport.addEventListener('pointermove', event => {
@@ -50,10 +52,10 @@ export function setupPlayerTouch(video: HTMLVideoElement, viewport: HTMLElement,
     }
     hint.hidden = false;
     if (swipe.axis === 'seek') {
-      const t = Math.max(0, Math.min(video.duration, swipe.start + dx / swipe.width * video.duration));
+      const t = Math.max(0, Math.min(timeline.duration, swipe.start + dx / swipe.width * timeline.duration));
       swipe.target = t;
       preview(t);
-      hint.textContent = timecode(t * 1000) + ' / ' + timecode(video.duration * 1000);
+      hint.textContent = timecode(t * 1000) + ' / ' + timecode(timeline.duration * 1000);
     } else {
       const base = swipe.muted ? 0 : swipe.volume;
       const value = Math.round(Math.min(1, Math.max(0, base + dy / swipe.height)) * 100) / 100;
@@ -73,7 +75,7 @@ export function setupPlayerTouch(video: HTMLVideoElement, viewport: HTMLElement,
     const { target, axis } = swipe;
     swipe = undefined;
     if (target !== undefined) {
-      video.currentTime = target;
+      timeline.seek(target);
       preview();
     }
     if (axis) hideTimer = setTimeout(hide, axis === 'seek' ? 350 : 850);

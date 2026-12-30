@@ -403,3 +403,50 @@ select { cursor: pointer; }
 .screen:has([data-start][hidden]) .player-status {
   position: absolute; inset: 0; justify-content: center; color: white; background: #100c1680;
 }
+
+/* Optional local subtitle track. Keep normal and fullscreen transport unchanged. */
+.track-actions { display:flex; gap:10px; align-items:center; padding:6px 4px 0; font-size:13px }
+.subtitle-panel[hidden] + .track-actions { display:none }
+.track-actions span { flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--muted) }
+.screen-controls .track-actions button { padding-inline:14px; border-radius:20px; background:var(--glass); border:1px solid var(--edge); min-height:36px }
+#subtitleSettings {
+  color:var(--ink); background:color-mix(in srgb,var(--bg) 93%,transparent);
+  width:min(500px,94vw); max-height:86dvh; margin:auto; padding:18px; font-size:14px;
+  border:1px solid var(--line);border-radius:22px; overflow:auto; overscroll-behavior:contain;
+  box-shadow:inset 0 1px #ffffff30,0 22px 70px #10051255;
+  backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)
+}
+#subtitleSettings::backdrop {background:#12112266}
+#subtitleSettings :is(header,.track-row,.track-tabs,.fontRow,.track-check,.fontTools) { display:flex; align-items:center; justify-content:space-between; gap:10px }
+#subtitleSettings :is(header,.track-check,.track-row,.fontRow,summary) { margin-bottom:12px }
+#subtitleSettings :is(button,select) { font-size:13px;min-height:36px;padding:6px 11px;border-radius:12px;min-width:0 }
+#subtitleSettings :is(button:hover,button[aria-pressed=true]) {color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--field));border-color:var(--accent)}
+#subtitleSettings #done {font-size:22px;background:none;border:none}
+#subtitleSettings .track-tabs {gap:6px}
+#subtitleSettings :is(b,p,output,small) {overflow-wrap:anywhere;min-width:0}
+#subtitleSettings .track-picker {
+  position:relative;overflow:hidden;display:block;text-align:center;cursor:pointer; padding:11px;
+  border:1px dashed var(--accent);color:var(--accent);border-radius:14px;margin:0 0 14px;
+  background:color-mix(in srgb,var(--accent) 7%,transparent);font-weight:600
+}
+.track-picker:focus-within {outline:2px solid var(--focus)}
+#subtitleSettings input[type=file] {position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+#subtitleSettings input {accent-color:var(--accent);min-width:0}
+#subtitleSettings input[type=range] {padding:0;flex:1}
+#subtitleSettings output {min-width:72px;text-align:right;font-variant-numeric:tabular-nums}
+#subtitleSettings .track-check {justify-content:start;gap:7px;cursor:pointer}
+#subtitleSettings input[type=checkbox] {width:17px;height:17px;min-height:0}
+#subtitleSettings summary {cursor:pointer;color:var(--accent);margin-top:16px}
+#subtitleSettings small,#subtitleSettings p {display:block;color:var(--muted);font-size:12px;line-height:1.55}
+#subtitleSettings p:not(:empty) {margin-top:9px}
+#subtitleSettings .fontRow {padding-top:11px;border-top:1px solid var(--line);flex-wrap:wrap}
+#subtitleSettings .fontName {min-width:0;flex:1 1 185px}
+#subtitleSettings .fontName span {font-size:11px;margin-inline-start:8px;color:var(--muted)}
+#subtitleSettings .fontRow select {flex:1 1 142px;width:145px;text-overflow:ellipsis}
+#subtitleSettings .fontName .bad,#subtitleSettings .bad {color:var(--accent)}
+#fontCount {display:block;margin:8px 0}
+@media(max-width:440px){
+  #subtitleSettings {padding:13px;font-size:13px}
+  #subtitleSettings .fontTools {flex-wrap:wrap}
+  .screen-controls .track-actions button {padding:4px 9px}
+}

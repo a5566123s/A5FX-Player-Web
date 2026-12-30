@@ -128,9 +128,9 @@ function showFile(file) {
 welcome.onclick = get('#open').onclick = () => input.click();
 get('#close').onclick = closeVideo;
 input.onchange = () => {
-  const [file] = input.files;
+  const files = [...input.files];
   input.value = '';
-  showFile(file);
+  handleFiles(files);
 };
 window.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.isComposing || event.altKey || event.shiftKey || event.ctrlKey || event.metaKey ||
@@ -154,7 +154,26 @@ window.addEventListener('dragleave', event => {
 window.addEventListener('drop', event => {
   event.preventDefault();
   drop.hidden = true;
-  const files = event.dataTransfer.files;
-  if (files.length > 1) return notify('请一次拖入一个视频。');
-  showFile(files[0]);
+  handleFiles([...event.dataTransfer.files]);
 });
+
+async function handleFiles(files) {
+  const videos = files.filter(f=>f.type.startsWith('video/') || /\.(mp4|mov|webm|m4v|mkv|ogv|avi)$/i.test(f.name));
+  const tracks = files.filter(f=>/\.(ass|ssa|srt)$/i.test(f.name));
+  const fonts = files.filter(f=>/\.(ttf|otf|zip)$/i.test(f.name));
+  if (videos.length>1) return notify('请一次拖入一个视频。');
+  if (tracks.length>1) return notify('请一次选择一个字幕文件。');
+  if (files.length!==videos.length+tracks.length+fonts.length) return notify('请选择视频文件、ASS / SRT 或字体。');
+  if (videos.length && !videos[0].size) return notify('文件为空，请重新选择视频。');
+  notify('');
+  if (videos.length) showFile(videos[0]);
+  if (!player) return notify('请先选择视频文件，或将视频和字幕一起拖入。');
+  const target=player, media=player.video;
+  try {
+    if(fonts.length) await target.addFonts(fonts);
+    if(media!==target.video || player!==target) return;
+    if(tracks.length) await target.loadSubtitle(tracks[0]);
+  } catch(e) {
+    if(player===target && target.video===media && e.name!=='AbortError') notify(e.message);
+  }
+}
